@@ -34,7 +34,7 @@ const tasks = []; // ändra inte namnet på denna variabel
  * Konfigurera servern så att den kan ta emot data i JSON-format.
  * Skriv din kod här nedanför: ** */
 
-/* Import the server module, create the server-object and save it in const server */
+/* Import the express module, create the server-object and save it in const server */
 const express = require("express");
 const server = express();
 
@@ -43,14 +43,14 @@ server.use(express.json());
 
 /* start the server on PORT */
 server.listen(PORT, () => {
-  console.log("The server is on http://localhost:${PORT}");
+  console.log(`The server is on http://localhost:${PORT}`);
 });
 
 /* ** Uppgift 2:
  * Skapa endpointen GET /tasks.
  * Svaret ska bestå av hela tasks-arrayen, dvs. *alla* tasks.
  *
-/* create the endpoint GET/task */
+/* create the endpoint GET /task */
 server.get("/tasks", (req, res) => {
   res.status(200).json(tasks);
 });
@@ -65,13 +65,13 @@ server.get("/tasks", (req, res) => {
  *  - done: om uppgiften är klar eller inte (en nyskapad uppgift är inte klar)
  * Om indata är ofullständig (t.ex. title saknas) ska servern svara med en lämplig felkod.
  * Annars ska servern svara med den skapade uppgiften och en statuskod som visar att något har skapats.
- 
+ */
 
-/* read title and dueDate from request body */
 server.post("/tasks", (req, res) => {
+  /* read title and dueDate from request body */
   const { title, dueDate } = req.body;
 
-  /* make sure title is present, otherwise return error message*/
+  /* make sure title is present, otherwise return error message 422 */
   if (!title) {
     return res.status(422).json({ error: "Title is mandatory" });
   }
@@ -84,7 +84,7 @@ server.post("/tasks", (req, res) => {
     done: false,
   };
 
-  /* add the object in tasks and a respons */
+  /* add the new task in tasks and a response with 201 */
   tasks.push(newTask);
   res.status(201).json(newTask);
 });
@@ -96,17 +96,16 @@ server.post("/tasks", (req, res) => {
  *
  *
 /* create a GET-endpoint to get a task */
-/* read the id from URL */
 server.get("/tasks/:id", (req, res) => {
-  /* get the value from the URL*/
+  /* read the id from  URL*/
   const id = req.params.id;
 
-  /* goes through the array to find the first element that maches the id*/
+  /* goes through the array to find the first element that matches the id*/
   const task = tasks.find((t) => t.id === id);
 
-  /* if-statement with response if task isnt found*/
+  /* if-statement with response 404 if task isnt found*/
   if (!task) {
-    return res.status(404).json({ error: "No task with that is" });
+    return res.status(404).json({ error: "No task with that id" });
   }
   /* respond with message 200 if the task is found*/
   res.status(200).json(task);
