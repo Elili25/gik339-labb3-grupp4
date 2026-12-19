@@ -65,8 +65,29 @@ server.get("/tasks", (req, res) => {
  *  - done: om uppgiften är klar eller inte (en nyskapad uppgift är inte klar)
  * Om indata är ofullständig (t.ex. title saknas) ska servern svara med en lämplig felkod.
  * Annars ska servern svara med den skapade uppgiften och en statuskod som visar att något har skapats.
- *
- * Skriv din kod här nedanför: ** */
+ 
+
+/* read title and dueDate from request body */
+server.post("/tasks", (req, res) => {
+  const { title, dueDate } = req.body;
+
+  /* make sure title is present, otherwise return error message*/
+  if (!title) {
+    return res.status(422).json({ error: "Title is mandatory" });
+  }
+
+  /* create new task-object with id, title, dueDate and done */
+  const newTask = {
+    id: nextId(),
+    title: title,
+    dueDate: dueDate,
+    done: false,
+  };
+
+  /* add the object in tasks and a respons */
+  tasks.push(newTask);
+  res.status(201).json(newTask);
+});
 
 /* ** Uppgift 4:
  * Skapa en GET-endpoint för att hämta *en* task.
