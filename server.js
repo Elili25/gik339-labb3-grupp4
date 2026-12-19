@@ -94,4 +94,20 @@ server.post("/tasks", (req, res) => {
  * Id för önskad task ska tas emot som en url-parameter.
  * Servern ska svara med den task som hittas, eller med en lämplig felkod om ingen task med det id:t finns.
  *
- * Skriv din kod här nedanför: ** */
+ *
+/* create a GET-endpoint to get a task */
+/* read the id from URL */
+server.get("/tasks/:id", (req, res) => {
+  /* get the value from the URL*/
+  const id = req.params.id;
+
+  /* goes through the array to find the first element that maches the id*/
+  const task = tasks.find((t) => t.id === id);
+
+  /* if-statement with response if task isnt found*/
+  if (!task) {
+    return res.status(404).json({ error: "No task with that is" });
+  }
+  /* respond with message 200 if the task is found*/
+  res.status(200).json(task);
+});
