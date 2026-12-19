@@ -13,7 +13,7 @@ const PORT = process.env.PORT || 3000;
 // Hjälpare för id-generering (använd den i Uppgift 3)
 function nextId() {
   const n = tasks.length + 1;
-  return String(n).padStart(3, '0');
+  return String(n).padStart(3, "0");
 }
 
 //Fördefinierad array som simulerar lagring av uppgifter
@@ -33,6 +33,18 @@ const tasks = []; // ändra inte namnet på denna variabel
  * Servern ska köras på porten lagrad i den *befintliga* variabeln PORT
  * Konfigurera servern så att den kan ta emot data i JSON-format.
  * Skriv din kod här nedanför: ** */
+
+/* Import the server module, create the server-object and save it in const server */
+const express = require("express");
+const server = express();
+
+/* config the server to receive json */
+server.use(express.json());
+
+/* start the server on PORT */
+server.listen(PORT, () => {
+  console.log("The server is on http://localhost:${PORT}");
+});
 
 /* ** Uppgift 2:
  * Skapa endpointen GET /tasks.
